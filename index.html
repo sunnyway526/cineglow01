@@ -1018,6 +1018,108 @@ form:not(.simple) #stepPkg{display:none}
 .pkg.add.on .lk{color:var(--glow)}
 .pkg.add.off{opacity:.55}
 .pkg.add.off:hover{opacity:.85}
+.pkg .was{font-size:14px;color:var(--mute);text-decoration:line-through;margin-top:-4px}
+.pkg.hot .was{color:rgba(26,18,6,.55)}
+.pkg-cmp{margin-top:20px}
+.cmp-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 10px;font-size:13px;color:var(--mute)}
+.cmp-h span:first-child{font-family:var(--mono);letter-spacing:.14em;color:var(--accent);font-size:12px}
+.cmp-scroll{overflow-x:auto;border-radius:var(--r-card);background:var(--bg2);border:1px solid var(--line)}
+.pkcmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;font-size:15px;font-variant-numeric:tabular-nums}
+.pkcmp th,.pkcmp td{padding:13px 12px;text-align:center;border-bottom:1px solid var(--line);line-height:1.35}
+.pkcmp tbody tr:last-child th,.pkcmp tbody tr:last-child td{border-bottom:0}
+.pkcmp thead th{padding:18px 12px 16px;vertical-align:bottom;cursor:pointer;transition:background .25s}
+.pkcmp thead th.k{cursor:default}
+.pkcmp .k,.pkcmp tbody th{text-align:left;padding-left:20px;font-weight:500;color:var(--mute);font-size:14px;white-space:nowrap;width:1%}
+.pkcmp .cn{display:block;font-size:16px;font-weight:700;color:var(--fg);letter-spacing:-.01em}
+.pkcmp .cs{display:block;margin-top:3px;font-size:11px;color:var(--mute);font-weight:400}
+.pkcmp td{color:var(--fg)}
+.pkcmp td.na{color:rgba(245,242,236,.25)}
+.pkcmp .up{color:var(--accent);font-weight:700}
+.pkcmp .hot{background:rgba(233,162,59,.07)}
+.pkcmp thead th.hot .cn{color:var(--accent)}
+.pkcmp thead th.hot::before{content:'추천';display:inline-block;margin-bottom:6px;font-size:10px;font-weight:700;background:var(--accent);color:#1A1206;padding:2px 8px;border-radius:999px}
+.pkcmp .sel{background:rgba(233,162,59,.16)}
+.pkcmp thead th.sel{box-shadow:inset 0 2px 0 var(--accent)}
+.pkcmp thead th:not(.k):hover{background:rgba(233,162,59,.1)}
+.qtop #pkgs .pkg{min-height:0}
+/* 마케팅 패키지 카드 */
+#mkPkgs.pkgs{display:block}
+.mkx-h{text-align:right;font-size:13px;color:#C9C2B8;margin:0 2px 12px}
+.mkx{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-top:6px}
+#mkPkgs .mkc{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:22px 22px 20px;min-height:0;border-radius:var(--r-card);background:#2A2631;border:1px solid rgba(245,242,236,.14);color:var(--fg);text-align:left;transition:transform .25s,border-color .2s,box-shadow .25s,background .2s}
+#mkPkgs .mkc:hover{transform:translateY(-3px);border-color:rgba(233,162,59,.55)}
+#mkPkgs .mkc .id{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--accent)}
+#mkPkgs .mkc .tn{margin-top:8px;font-size:26px;font-weight:800;letter-spacing:-.03em;color:#fff}
+#mkPkgs .mkc .sb{margin-top:6px;font-size:14px;color:#C9C2B8}
+#mkPkgs .mkc .li{display:flex;flex-direction:column;gap:6px;margin-top:16px;width:100%;padding-bottom:16px;border-bottom:1px solid rgba(245,242,236,.14);flex:1}
+#mkPkgs .mkc .li i{font-style:normal;font-size:15px;color:#F1ECE4;padding-left:14px;position:relative;line-height:1.4}
+#mkPkgs .mkc .li i::before{content:'';position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+#mkPkgs .mkc .pp{margin-top:14px;display:flex;align-items:baseline;gap:4px;color:#fff}
+#mkPkgs .mkc .pp b{font-size:34px;font-weight:800;letter-spacing:-.03em}
+#mkPkgs .mkc .pp small{font-size:15px;font-weight:700}
+#mkPkgs .mkc .pp.tx b{font-size:26px}
+#mkPkgs .mkc.hot{background:linear-gradient(180deg,#4A3A22,#3A2F20);border-color:var(--accent)}
+#mkPkgs .mkc.hot .pp{color:var(--glow)}
+#mkPkgs .mkc.hot::after{top:18px;right:18px;background:var(--accent);color:#1A1206}
+#mkPkgs .mkc.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 14px 40px -18px rgba(233,162,59,.6)}
+#mkPkgs .mkc.hot.on{box-shadow:0 0 0 2px var(--glow),0 14px 40px -16px rgba(233,162,59,.7)}
+
+@media (max-width:860px){.mkx{grid-template-columns:1fr 1fr}.mkx-h{text-align:left}}
+@media (max-width:520px){#mkPkgs .mkx{grid-template-columns:1fr;display:grid;gap:12px}#mkPkgs .mkc{margin:0}#mkPkgs .mkc .tn{font-size:23px}#mkPkgs .mkc .pp b{font-size:30px}}
+
+/* 패키지 + 구성 비교 통합 */
+.qtop #pkgs.pkgs,#pkgs.pkgs{display:block}
+.pkx-sc{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;margin:-14px -14px 0;padding:14px 14px 28px}
+.pkx{display:grid;grid-template-columns:104px repeat(4,minmax(150px,1fr));gap:10px;min-width:740px}
+#pkgs .pcol{display:grid;grid-template-rows:108px repeat(var(--n),48px);gap:0;padding:0;min-height:0;border-radius:var(--r-card);background:#2A2631;border:1px solid rgba(245,242,236,.14);overflow:hidden;text-align:center;color:var(--fg);transition:transform .25s,border-color .2s,box-shadow .25s,background .2s}
+#pkgs .pcol:hover{transform:translateY(-3px);border-color:rgba(233,162,59,.45)}
+#pkgs .pcol .hd{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;padding:12px 18px;text-align:left;background:linear-gradient(180deg,#3A3542,#2E2A35);border-bottom:1px solid rgba(245,242,236,.08);position:relative}
+#pkgs .pcol .nm{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--accent)}
+#pkgs .pcol .pr{font-size:clamp(22px,2vw,28px);font-weight:700;letter-spacing:-.03em;color:#fff;white-space:nowrap}
+#pkgs .pcol .was{font-size:12px;color:#B5AEA4;text-decoration:line-through}
+#pkgs .pcol .lk{font-size:12px;line-height:1.4;color:#C9C2B8}
+#pkgs .pcol .cl{display:flex;align-items:center;justify-content:center;padding:0 10px;font-size:15px;color:#fff;font-weight:500;border-bottom:1px solid rgba(245,242,236,.1);line-height:1.25}
+#pkgs .pcol .cl:last-child{border-bottom:0}
+#pkgs .pcol .cl.na{color:rgba(245,242,236,.3)}
+#pkgs .pcol .up{color:var(--glow);font-weight:700;margin-left:3px}
+/* 라벨 열 */
+#pkgs .pcol.lab{background:transparent;border-color:transparent;cursor:default;transform:none}
+#pkgs .pcol.lab .hd{background:transparent;border-bottom-color:transparent;justify-content:flex-end;padding:0 4px 14px}
+#pkgs .pcol.lab .nm{color:var(--mute)}
+#pkgs .pcol.lab .cl{justify-content:flex-start;padding:0 4px;color:#D6D0C6;font-size:14px;font-weight:500}
+/* 추천 */
+#pkgs .pcol.hot{background:linear-gradient(180deg,#4A3A22,#3A2F20);border-color:var(--accent)}
+#pkgs .pcol.hot .hd{background:linear-gradient(135deg,#FFD271,#F0A63A)}
+#pkgs .pcol.hot .nm{color:rgba(26,18,6,.72)}#pkgs .pcol.hot .pr{color:#1A1206}
+#pkgs .pcol.hot .up{color:var(--glow)}
+#pkgs .pcol.hot::after{top:16px;right:14px;background:#1A1206;color:var(--glow)}
+/* 선택 */
+#pkgs .pcol.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 14px 40px -18px rgba(233,162,59,.6)}
+#pkgs .pcol.on:not(.hot) .hd{background:linear-gradient(180deg,#5A4628,#43361F)}#pkgs .pcol.on:not(.hot){background:#33291F}
+#pkgs .pcol.hot.on{box-shadow:0 0 0 2px var(--glow),0 14px 40px -16px rgba(233,162,59,.7)}
+/* 옵션 */
+#pkgs .pcol.add{border:1px dashed rgba(233,162,59,.65);background:#27232D}
+#pkgs .pcol.add .hd{background:linear-gradient(180deg,#352F3C,#2B2732)}
+#pkgs .pcol.add .pr{font-size:clamp(20px,1.9vw,26px)}
+#pkgs .pcol.add.off{opacity:.85}#pkgs .pcol.add.off:hover{opacity:1}
+#pkgs .pcol.add.on{border-style:solid;border-color:var(--accent)}
+#pkgs .pcol.add::after{top:16px;right:14px}
+.pkg-cmp{margin-top:12px}
+.cmp-h span:first-child{visibility:hidden}
+@media (max-width:860px){
+ .cmp-h span:first-child{visibility:visible}
+ .pkx{grid-template-columns:76px repeat(4,148px);gap:8px;min-width:0}
+ #pkgs .pcol{grid-template-rows:98px repeat(var(--n),46px)}
+ #pkgs .pcol .hd{padding:10px 14px}
+ #pkgs .pcol .pr{font-size:21px}#pkgs .pcol.add .pr{font-size:19px}
+ #pkgs .pcol .cl{font-size:13.5px;padding:0 6px}
+ #pkgs .pcol.lab{position:sticky;left:0;z-index:2;background:var(--bg);border-radius:0;box-shadow:8px 0 12px -8px var(--bg)}
+ #pkgs .pcol.lab .cl{font-size:12.5px}
+ .qtop .pkgs,.pkgs{grid-template-columns:none}
+}
+
+
+
 @media (max-width:700px){.pkgs{grid-template-columns:1fr}}
 .fstep .slug{display:block;margin-bottom:12px;color:var(--mute)}
 .fstep h3{font-size:24px;margin-bottom:16px}
@@ -2400,6 +2502,47 @@ form #step5{border-top:0;padding-top:0}
 form.kind-consult .qdet{display:none}
 .qtop #stepMkPkg .pkg .lk{margin-top:auto;color:var(--mute);font-size:14px}
 .qtop #stepMkPkg .pkg.on .lk{color:inherit;opacity:.8}
+/* 플랫 다크 테마 (마케팅 페이지 카드와 통일) */
+#pkgs .pcol:not(.lab),#mkPkgs .mkc{background:var(--bg2);border:1px solid rgba(245,242,236,.1);color:var(--fg);box-shadow:none}
+#pkgs .pcol:not(.lab) .hd{background:transparent;border-bottom:1px solid rgba(245,242,236,.1)}
+#pkgs .pcol:not(.lab) .nm{font-family:var(--font);font-size:19px;font-weight:800;letter-spacing:-.03em;color:var(--fg)}
+#pkgs .pcol:not(.lab) .pr{font-size:clamp(20px,1.8vw,25px);font-weight:700;color:var(--fg)}
+#pkgs .pcol:not(.lab) .cl{color:var(--fg);font-weight:400;border-bottom-color:rgba(245,242,236,.08)}
+#pkgs .pcol:not(.lab) .cl.na{color:rgba(245,242,236,.25)}
+#pkgs .pcol:not(.lab) .up{color:var(--accent)}
+#pkgs .pcol:not(.lab) .lk,#mkPkgs .mkc .sb{color:var(--mute)}
+#pkgs .pcol:not(.lab) .was{color:var(--mute)}
+#mkPkgs .mkc .tn{font-weight:800}
+#mkPkgs .mkc .li{border-bottom-color:rgba(245,242,236,.1)}
+#mkPkgs .mkc .li i{color:var(--fg);padding-left:22px}
+#mkPkgs .mkc .li i::before{content:'✓';background:none;width:auto;height:auto;border-radius:0;top:0;color:var(--accent);font-weight:700}
+/* 추천: 강조색 단색 */
+#pkgs .pcol.hot,#mkPkgs .mkc.hot{background:var(--accent);border-color:var(--accent)}
+#pkgs .pcol.hot .hd{background:transparent;border-bottom-color:rgba(26,18,6,.16)}
+#pkgs .pcol.hot .nm,#pkgs .pcol.hot .pr,#pkgs .pcol.hot .cl,#mkPkgs .mkc.hot .tn,#mkPkgs .mkc.hot .pp,#mkPkgs .mkc.hot .li i{color:#1A1206}
+#mkPkgs .mkc.hot .id{color:rgba(26,18,6,.62)}
+#mkPkgs .mkc.hot .sb{color:rgba(26,18,6,.7)}
+#mkPkgs .mkc.hot .li{border-bottom-color:rgba(26,18,6,.16)}
+#mkPkgs .mkc.hot .li i::before{color:#1A1206}
+#pkgs .pcol.hot .cl{border-bottom-color:rgba(26,18,6,.12)}
+#pkgs .pcol.hot .cl.na{color:rgba(26,18,6,.32)}
+#pkgs .pcol.hot .up{color:#1A1206;text-decoration:underline;text-underline-offset:3px}
+#pkgs .pcol.hot::after,#mkPkgs .mkc.hot::after{background:#1A1206;color:var(--accent)}
+/* 옵션: 점선 */
+#pkgs .pcol.add{background:var(--bg2);border:1px dashed rgba(245,242,236,.22)}
+#pkgs .pcol.add .hd{background:transparent}
+#pkgs .pcol.add .pr{font-size:clamp(19px,1.7vw,23px)}
+#pkgs .pcol.add::after{background:rgba(233,162,59,.16);color:var(--accent)}
+#pkgs .pcol.add.off,#pkgs .pcol.add.off:hover{opacity:1}
+/* 선택: 테두리만 */
+#pkgs .pcol.on:not(.hot),#mkPkgs .mkc.on:not(.hot){background:var(--bg2)}
+#pkgs .pcol.on:not(.hot) .hd{background:transparent}
+#pkgs .pcol.on,#mkPkgs .mkc.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+#pkgs .pcol.hot.on,#mkPkgs .mkc.hot.on{box-shadow:0 0 0 2px var(--glow)}
+#pkgs .pcol.add.on{border-style:solid}
+#pkgs .pcol:not(.lab) .hd{justify-content:flex-start;padding-top:18px}
+#pkgs .pcol:not(.lab):hover,#mkPkgs .mkc:hover{border-color:rgba(233,162,59,.6)}
+#pkgs .pcol.hot:hover,#mkPkgs .mkc.hot:hover{border-color:var(--glow)}
 </style>
 <style>.todo{display:none!important}</style>
 </head>
@@ -2670,7 +2813,7 @@ form.kind-consult .qdet{display:none}
           <div class="qkind seg" id="qkind"><button type="button" class="on" data-kind="video">영상 제작</button><button type="button" data-kind="mkt">마케팅</button></div>
           <div class="prebar" id="prebar"></div>
           <div class="qdet" id="qDet"><div><b id="qDetT">세부 내역을 직접 짜 보시겠어요?</b><small id="qDetS">패키지 대신 장르·범위·인원·길이를 하나씩 골라 예상 금액을 계산합니다.</small></div><button type="button" class="pill" id="qDetBtn">세부 내역 직접 짜기 →</button></div>
-          <div class="fstep" id="stepPkg"><span class="slug" data-t="contact.pkg.1"></span><h3 data-t="contact.pkg.2"></h3><div class="pkgs" id="pkgs"></div><div class="est" id="estPkg"></div></div>
+          <div class="fstep" id="stepPkg"><span class="slug" data-t="contact.pkg.1"></span><h3 data-t="contact.pkg.2"></h3><div class="pkgs" id="pkgs"></div><div class="pkg-cmp" id="pkgCmp"></div><div class="est" id="estPkg"></div></div>
           <div class="fstep" id="step1"><span class="slug" data-t="contact.s1.4"></span><h3 data-t="contact.s1.5"></h3><div class="opts" id="optType"></div></div>
           <div class="fstep" id="step2"><span class="slug" data-t="contact.s1.6"></span><h3 data-t="contact.s1.7"></h3><div class="opts" id="optRange">
             <label data-t="contact.s1.8"></label><label data-t="contact.s1.9"></label><label data-t="contact.s1.10"></label><label data-t="contact.s1.11"></label><label data-t="contact.s1.12"></label><label data-t="contact.s1.13"></label>
@@ -2690,7 +2833,7 @@ form.kind-consult .qdet{display:none}
           </div>
           <div class="fstep" id="stepMkt"><span class="slug ko">필요한 마케팅 업무</span><h3>필요한 업무를 선택해 주세요 <small>비용은 상담 후 안내합니다 <span class="todo">마케팅 단가</span></small></h3><div class="opts" id="optMkt">
             <label><input type="checkbox" name="mkt" value="인플루언서 협업">인플루언서 협업</label><label><input type="checkbox" name="mkt" value="블로그 체험단·콘텐츠 작성">블로그 체험단·콘텐츠 작성</label><label><input type="checkbox" name="mkt" value="카페·커뮤니티 홍보">카페·커뮤니티 홍보</label><label><input type="checkbox" name="mkt" value="SNS 채널 운영">SNS 채널 운영</label><label><input type="checkbox" name="mkt" value="광고 집행">광고 집행</label><label><input type="checkbox" name="mkt" value="캠페인 기획">캠페인 기획</label>
-          </div><div class="est" id="estMkt"><div><div class="lbl">마케팅 · 비용은 상담 후 안내 · 제작비 전액 선결제</div><div class="amt">상담 후 견적 안내</div><div class="note">선택하신 업무를 확인한 뒤 담당자가 1영업일 이내에 연락드립니다. 세부 범위와 비용은 상담 후 안내합니다.</div></div></div></div>
+          </div><div class="est" id="estMkt"><div><div class="lbl">마케팅 · 비용은 상담 후 안내</div><div class="amt">상담 후 견적 안내</div><div class="note">선택하신 업무를 확인한 뒤 담당자가 1영업일 이내에 연락드립니다. 세부 범위와 비용은 상담 후 안내합니다.</div></div></div></div>
           <div class="fstep" id="step5"><span class="slug" data-t="contact.s1.32"></span><h3 data-t="contact.s1.33"></h3><div class="fields">
             <label data-t="contact.s1.34"></label>
             <label data-t="contact.s1.35"></label>
@@ -2822,7 +2965,7 @@ const SITE={
  {k:'04',list:["03 대본·촬영·편집의 모든 항목 포함", "제작 목적과 시청 대상 분석", "콘셉트와 구성 기획안 작성", "장면별 스토리보드 작성", "출연자·촬영 장소 제안과 섭외", "참고 영상 정리", "예산에 맞춘 제작 구성 제안 <span class=\"todo\">세부 항목 확인</span>"],t:'기획 + 대본 + 촬영 + 편집',inc:'시청 대상 분석·콘셉트 기획<br>대본·구성<br>촬영·편집',prep:'제작 목적과 예산',out:'영상 기획안 + 최종 영상',dur:'약 2~3주 소요',price:'프로젝트 맞춤 견적 <span class="todo">기획↔대본 관계</span>',pm:'견적',img:4561940,on:['plan','shoot','edit'],ask:['script']},
  {k:'05',list:["04 기획부터 편집까지 모든 항목 포함", "단건·다회차·정기 시리즈 모두 가능", "정기 제작(파트너십) 월 5회 기준", "담당 PD가 회차마다 같은 방향 유지", "파트너십은 편당 쇼츠 2개 포함", "채널 운영(업로드·관리)은 영상제작 컨설팅 옵션", "배우·스튜디오·촬영 장소 섭외 <span class=\"todo\">세부 항목 확인</span>"],t:'전체 제작',inc:'기획부터 최종본 전달까지 전체 제작<br>단건·다회차 모두 가능<br>정기 제작은 파트너십 참고<br>채널 운영 <span class="todo">포함 여부 확정</span>',prep:'제작 목적과 현재 준비된 자료',out:'정기 시리즈 또는 브랜드 캠페인 영상',dur:'프로젝트 규모에 따라 협의',price:'정기 제작 또는 프로젝트별 견적',pm:'견적',img:38059001,on:['plan','script','shoot','edit'],ask:['ops']}
 ],
- mkt:{"hero": {"slug": "MARKETING", "h1": "우리 가게에 맞는<br>홍보 채널은 따로 있습니다", "sub": "블로그·카페·인스타그램부터 포털 광고, 언론 보도, 이벤트까지.<br class=\"br-pc\"> 업종과 예산에 맞는 채널만 골라 대신 진행해 드립니다."}, "hook": [["01", "인지도", "이름부터 알려야 할 때"], ["02", "후기·입소문", "검색하면 후기가 보이도록"], ["03", "이벤트·모객", "직접 찾아오게 만들 때"], ["04", "문의·전환", "들어온 고객이 문의하도록"]], "flow": [["상담·진단", "현재 상황 파악", "운영 중인 채널,<br>목표·예산 확인"], ["전략 수립", "채널·수량 결정", "채널 조합, 게시 수량,<br>일정 확정"], ["콘텐츠 제작", "원고·이미지", "원고 작성, 이미지 제작,<br>사전 검수"], ["집행", "일정대로 게시", "블로그·카페·SNS 게시,<br>광고 집행"], ["리포트", "결과 정리", "게시 링크·기간 정리,<br>다음 달 제안"]], "pkg": [{"id": "STARTER", "name": "스타터", "for": "온라인 홍보를 처음 시작하는 매장", "line": "기본 채널로 시작하는 입문 구성", "items": ["기본 컨설팅", "지역 카페 게시글 배포", "블로그 배포", "SNS 기자단", "결과 보고"]}, {"id": "STANDARD", "name": "스탠다드", "for": "꾸준히 노출이 필요한 매장·브랜드", "line": "지역 배너와 체험단을 더한 구성", "items": ["기본 컨설팅", "지역 카페 공식 배너", "블로그 배포", "SNS 기자단", "블로그 체험단", "결과 보고"], "hot": true}, {"id": "PREMIUM", "name": "프리미엄", "for": "오픈·리뉴얼 등 집중 홍보가 필요할 때", "line": "인플루언서 추가, 게시 수량 확대", "items": ["기본 컨설팅", "지역 카페 공식 배너", "블로그 배포", "SNS 기자단", "인플루언서 방문 릴스", "결과 보고"]}, {"id": "CUSTOM", "name": "맞춤 구성", "for": "예산과 채널이 정해져 있을 때", "line": "필요한 항목만 골라 구성", "items": ["필요한 채널만 선택", "항목별 수량 조절", "디스플레이 광고·언론홍보 추가", "온·오프라인 프로모션 추가", "홈페이지·랜딩페이지 제작", "진행 기간 선택"]}], "rows": ["기본 컨설팅", "지역 카페 게시글 배포", "지역 카페 공식 배너", "블로그 배포", "블로그 체험단", "SNS 기자단", "인플루언서 방문 릴스", "디스플레이 광고", "언론홍보", "온·오프라인 프로모션", "홈페이지·랜딩페이지", "브랜드 채널 운영", "결과 보고"], "ind": [["병원·의료", "의료광고 심의 기준에 맞춰 문구를 씁니다. 치료 경험담처럼 제한되는 표현은 쓰지 않습니다."], ["학원·교육", "학군이 겹치는 지역 카페부터 공략하고, 상담 시즌에 맞춰 일정을 잡습니다."], ["부동산·분양", "광고 제한이 많은 업종이라 소재와 문구를 미리 검토합니다."], ["인테리어", "입주 시기에 맞춰 해당 단지 주변 카페와 블로그를 집중 공략합니다."], ["뷰티", "효과를 단정하는 표현은 빼고, 사용 장면과 체험 위주로 보여 줍니다."], ["IT·서비스", "기능 설명은 담당자 검수를 거친 뒤 게시합니다."]], "chips": ["네이버", "다음", "카카오", "인스타그램", "유튜브", "블로그", "카페", "커뮤니티", "언론사", "오프라인 현장"], "goals": [["show", "인지도"], ["spread", "후기·입소문"], ["join", "이벤트·모객"], ["base", "문의·전환"]], "svc": [{"g": "show", "k": "DISPLAY", "t": "디스플레이 광고", "what": "네이버·다음 메인과 주요 광고 네트워크에 배너 광고를 노출합니다.", "when": "단기간에 방문자를 늘려야 하는 업체", "we": ["지역·연령·성별 타겟 설정", "포털 배너(타임보드·롤링보드·모바일)", "GDN·모비온 등 네트워크 배너, 리타겟팅"]}, {"g": "show", "k": "PR", "t": "언론홍보", "what": "보도자료를 작성해 언론사에 송출합니다. 기사로 검색되니 신뢰도가 올라갑니다.", "when": "브랜드 신뢰도를 높이고 싶은 기업", "we": ["보도자료 기획·작성", "언론사 송출", "게재 기사 리포트"]}, {"g": "show", "k": "REPORTERS", "t": "SNS 기자단", "what": "여러 SNS 계정에 동시에 게시해 짧은 기간에 노출을 늘립니다.", "when": "오픈·이벤트·신제품 소식을 빨리 알려야 하는 업체", "we": ["게시 원고·이미지 제작", "건수 단위 게시", "게시 링크 리포트"]}, {"g": "show", "k": "CAFE BANNER", "t": "지역 카페 배너", "what": "지역 맘카페·커뮤니티의 공식 배너 자리에 광고를 겁니다.", "when": "동네 손님이 중요한 매장·학원·병원", "we": ["타겟 지역 카페 선정", "배너 제작", "게재 위치·기간 확인"]}, {"g": "spread", "k": "VIRAL", "t": "바이럴 마케팅", "what": "카페·커뮤니티 등 고객이 모이는 곳에 브랜드 콘텐츠를 노출합니다.", "when": "타겟 고객이 모이는 커뮤니티가 뚜렷한 업종", "we": ["포털 카페 바이럴", "버티컬 커뮤니티 바이럴", "Q&A 마케팅"]}, {"g": "spread", "k": "BLOG", "t": "블로그 배포·체험단", "what": "블로그 포스팅과 체험단 후기로, 검색했을 때 우리 업체 글이 보이게 합니다.", "when": "손님이 검색해 보고 고르는 업종(맛집·병원·학원 등)", "we": ["원고 작성 또는 자료 정리", "키워드 맞춤 포스팅", "체험단 모집·관리"]}, {"g": "spread", "k": "INFLUENCER", "t": "인플루언서 마케팅", "what": "업종에 맞는 인플루언서가 직접 써 보고 리뷰 콘텐츠를 올립니다.", "when": "직접 보여 줘야 매력이 사는 제품·매장", "we": ["인플루언서 매칭·섭외", "피드·릴스 리뷰", "업로드 전 콘텐츠 확인"]}, {"g": "join", "k": "ONLINE PROMO", "t": "온라인 프로모션", "what": "SNS·커뮤니티에서 이벤트를 열어 고객 참여를 끌어냅니다.", "when": "신규 고객을 늘리고 싶은 업체", "we": ["이벤트 채널 선정", "이벤트 기획·카피·디자인", "이벤트 운영"]}, {"g": "join", "k": "OFFLINE PROMO", "t": "오프라인 프로모션", "what": "매장 앞, 행사장, 상권에서 고객을 직접 만납니다.", "when": "상권이 뚜렷하고 방문 손님이 많은 매장", "we": ["현장 이벤트 기획·제작물", "현장 운영", "전단지 제작·배포"]}, {"g": "base", "k": "WEB", "t": "홈페이지·랜딩페이지", "what": "광고로 들어온 고객이 바로 문의할 수 있는 홈페이지를 만듭니다.", "when": "광고는 하는데 문의가 들어오지 않는 업체", "we": ["반응형 홈페이지", "랜딩페이지", "상담 신청 DB 수집"]}, {"g": "base", "k": "CHANNEL", "t": "브랜드 채널 운영", "what": "인스타그램·블로그 등 브랜드 채널을 대신 운영합니다.", "when": "채널은 있는데 관리할 사람이 없는 업체", "we": ["월간 콘텐츠 기획·업로드", "소식·이벤트 공지", "고객 소통 관리"]}], "cmp": [["상품부터 권하고 봅니다", "업종과 목표를 듣고 필요한 채널만 제안합니다"], ["노출 수치만 보내 줍니다", "게시 링크와 게재 기간까지 리포트로 드립니다"], ["기자단 건수를 인플루언서 인원처럼 안내합니다", "기자단 건수와 인플루언서 인원을 구분해서 안내합니다"], ["업종별 광고 규정을 모르고 집행합니다", "의료·부동산 등 규제 업종은 표현부터 검토합니다"], ["가짜 후기로 문제를 만듭니다", "가짜 후기는 쓰지 않고, 광고 콘텐츠는 광고임을 표시합니다"], ["상위노출·매출을 장담합니다", "순위·매출은 약속하지 않고, 확인 가능한 결과로 보고합니다"]], "gloss": [["디스플레이 광고", "포털·광고 네트워크에 이미지 배너로 노출되는 광고"], ["리타겟팅", "한 번 방문한 사람에게 광고를 다시 보여 주는 방식"], ["보도자료 송출", "회사 소식을 기사 형식으로 써서 언론사에 보내는 것"], ["바이럴 마케팅", "카페·커뮤니티·블로그에서 입소문이 나도록 하는 마케팅"], ["SNS 기자단", "여러 SNS 계정에 같은 소식을 올리는 상품. 건수 단위로 진행"], ["체험단", "제품·매장을 직접 써 본 사람이 후기를 올리는 방식"], ["랜딩페이지", "광고를 클릭하면 처음 도착하는 한 장짜리 페이지"], ["ROAS", "광고비 대비 매출. 광고비 1원당 매출이 얼마인지 보는 지표"]], "faqx": [["광고 매체비도 견적에 포함되나요?", "매체에 내는 광고비와 대행 비용을 나눠 안내합니다. <span class=\"todo\">매체비 포함 방식 확정</span>"], ["계약 기간은 어떻게 되나요?", "한 번 진행하는 단기 캠페인과 월 단위 운영 중에서 고를 수 있습니다. <span class=\"todo\">최소 계약 기간</span>"]]},
+ mkt:{"hero": {"slug": "MARKETING", "h1": "우리 가게에 맞는<br>홍보 채널은 따로 있습니다", "sub": "블로그·카페·인스타그램부터 포털 광고, 언론 보도, 이벤트까지.<br class=\"br-pc\"> 업종과 예산에 맞는 채널만 골라 대신 진행해 드립니다."}, "hook": [["01", "인지도", "이름부터 알려야 할 때"], ["02", "후기·입소문", "검색하면 후기가 보이도록"], ["03", "이벤트·모객", "직접 찾아오게 만들 때"], ["04", "문의·전환", "들어온 고객이 문의하도록"]], "flow": [["상담·진단", "현재 상황 파악", "운영 중인 채널,<br>목표·예산 확인"], ["전략 수립", "채널·수량 결정", "채널 조합, 게시 수량,<br>일정 확정"], ["콘텐츠 제작", "원고·이미지", "원고 작성, 이미지 제작,<br>사전 검수"], ["집행", "일정대로 게시", "블로그·카페·SNS 게시,<br>광고 집행"], ["리포트", "결과 정리", "게시 링크·기간 정리,<br>다음 달 제안"]], "pkg": [{"id": "STARTER", "sub": "온라인 홍보를 처음 시작할 때", "card": ["기본 컨설팅", "지역 카페 게시글", "블로그 배포 · SNS 기자단"], "price": "150", "unit": "만 원~", "name": "스타터", "for": "온라인 홍보를 처음 시작하는 매장", "line": "기본 채널로 시작하는 입문 구성", "items": ["기본 컨설팅", "지역 카페 게시글 배포", "블로그 배포", "SNS 기자단", "결과 보고"]}, {"id": "STANDARD", "sub": "꾸준한 노출이 필요할 때", "card": ["스타터 구성 +", "지역 카페 공식 배너", "블로그 체험단"], "price": "300", "unit": "만 원~", "name": "스탠다드", "for": "꾸준히 노출이 필요한 매장·브랜드", "line": "지역 배너와 체험단을 더한 구성", "items": ["기본 컨설팅", "지역 카페 공식 배너", "블로그 배포", "SNS 기자단", "블로그 체험단", "결과 보고"], "hot": true}, {"id": "PREMIUM", "sub": "오픈·리뉴얼 집중 홍보", "card": ["스탠다드 구성 +", "인플루언서 방문 릴스", "게시 수량 확대"], "price": "500", "unit": "만 원~", "name": "프리미엄", "for": "오픈·리뉴얼 등 집중 홍보가 필요할 때", "line": "인플루언서 추가, 게시 수량 확대", "items": ["기본 컨설팅", "지역 카페 공식 배너", "블로그 배포", "SNS 기자단", "인플루언서 방문 릴스", "결과 보고"]}, {"id": "CUSTOM", "sub": "예산·채널이 정해져 있을 때", "card": ["필요한 채널만 선택", "광고·언론홍보 추가", "홈페이지·랜딩페이지"], "price": "상담 후 결정", "unit": "", "name": "맞춤 구성", "for": "예산과 채널이 정해져 있을 때", "line": "필요한 항목만 골라 구성", "items": ["필요한 채널만 선택", "항목별 수량 조절", "디스플레이 광고·언론홍보 추가", "온·오프라인 프로모션 추가", "홈페이지·랜딩페이지 제작", "진행 기간 선택"]}], "rows": ["기본 컨설팅", "지역 카페 게시글 배포", "지역 카페 공식 배너", "블로그 배포", "블로그 체험단", "SNS 기자단", "인플루언서 방문 릴스", "디스플레이 광고", "언론홍보", "온·오프라인 프로모션", "홈페이지·랜딩페이지", "브랜드 채널 운영", "결과 보고"], "ind": [["병원·의료", "의료광고 심의 기준에 맞춰 문구를 씁니다. 치료 경험담처럼 제한되는 표현은 쓰지 않습니다."], ["학원·교육", "학군이 겹치는 지역 카페부터 공략하고, 상담 시즌에 맞춰 일정을 잡습니다."], ["부동산·분양", "광고 제한이 많은 업종이라 소재와 문구를 미리 검토합니다."], ["인테리어", "입주 시기에 맞춰 해당 단지 주변 카페와 블로그를 집중 공략합니다."], ["뷰티", "효과를 단정하는 표현은 빼고, 사용 장면과 체험 위주로 보여 줍니다."], ["IT·서비스", "기능 설명은 담당자 검수를 거친 뒤 게시합니다."]], "chips": ["네이버", "다음", "카카오", "인스타그램", "유튜브", "블로그", "카페", "커뮤니티", "언론사", "오프라인 현장"], "goals": [["show", "인지도"], ["spread", "후기·입소문"], ["join", "이벤트·모객"], ["base", "문의·전환"]], "svc": [{"g": "show", "k": "DISPLAY", "t": "디스플레이 광고", "what": "네이버·다음 메인과 주요 광고 네트워크에 배너 광고를 노출합니다.", "when": "단기간에 방문자를 늘려야 하는 업체", "we": ["지역·연령·성별 타겟 설정", "포털 배너(타임보드·롤링보드·모바일)", "GDN·모비온 등 네트워크 배너, 리타겟팅"]}, {"g": "show", "k": "PR", "t": "언론홍보", "what": "보도자료를 작성해 언론사에 송출합니다. 기사로 검색되니 신뢰도가 올라갑니다.", "when": "브랜드 신뢰도를 높이고 싶은 기업", "we": ["보도자료 기획·작성", "언론사 송출", "게재 기사 리포트"]}, {"g": "show", "k": "REPORTERS", "t": "SNS 기자단", "what": "여러 SNS 계정에 동시에 게시해 짧은 기간에 노출을 늘립니다.", "when": "오픈·이벤트·신제품 소식을 빨리 알려야 하는 업체", "we": ["게시 원고·이미지 제작", "건수 단위 게시", "게시 링크 리포트"]}, {"g": "show", "k": "CAFE BANNER", "t": "지역 카페 배너", "what": "지역 맘카페·커뮤니티의 공식 배너 자리에 광고를 겁니다.", "when": "동네 손님이 중요한 매장·학원·병원", "we": ["타겟 지역 카페 선정", "배너 제작", "게재 위치·기간 확인"]}, {"g": "spread", "k": "VIRAL", "t": "바이럴 마케팅", "what": "카페·커뮤니티 등 고객이 모이는 곳에 브랜드 콘텐츠를 노출합니다.", "when": "타겟 고객이 모이는 커뮤니티가 뚜렷한 업종", "we": ["포털 카페 바이럴", "버티컬 커뮤니티 바이럴", "Q&A 마케팅"]}, {"g": "spread", "k": "BLOG", "t": "블로그 배포·체험단", "what": "블로그 포스팅과 체험단 후기로, 검색했을 때 우리 업체 글이 보이게 합니다.", "when": "손님이 검색해 보고 고르는 업종(맛집·병원·학원 등)", "we": ["원고 작성 또는 자료 정리", "키워드 맞춤 포스팅", "체험단 모집·관리"]}, {"g": "spread", "k": "INFLUENCER", "t": "인플루언서 마케팅", "what": "업종에 맞는 인플루언서가 직접 써 보고 리뷰 콘텐츠를 올립니다.", "when": "직접 보여 줘야 매력이 사는 제품·매장", "we": ["인플루언서 매칭·섭외", "피드·릴스 리뷰", "업로드 전 콘텐츠 확인"]}, {"g": "join", "k": "ONLINE PROMO", "t": "온라인 프로모션", "what": "SNS·커뮤니티에서 이벤트를 열어 고객 참여를 끌어냅니다.", "when": "신규 고객을 늘리고 싶은 업체", "we": ["이벤트 채널 선정", "이벤트 기획·카피·디자인", "이벤트 운영"]}, {"g": "join", "k": "OFFLINE PROMO", "t": "오프라인 프로모션", "what": "매장 앞, 행사장, 상권에서 고객을 직접 만납니다.", "when": "상권이 뚜렷하고 방문 손님이 많은 매장", "we": ["현장 이벤트 기획·제작물", "현장 운영", "전단지 제작·배포"]}, {"g": "base", "k": "WEB", "t": "홈페이지·랜딩페이지", "what": "광고로 들어온 고객이 바로 문의할 수 있는 홈페이지를 만듭니다.", "when": "광고는 하는데 문의가 들어오지 않는 업체", "we": ["반응형 홈페이지", "랜딩페이지", "상담 신청 DB 수집"]}, {"g": "base", "k": "CHANNEL", "t": "브랜드 채널 운영", "what": "인스타그램·블로그 등 브랜드 채널을 대신 운영합니다.", "when": "채널은 있는데 관리할 사람이 없는 업체", "we": ["월간 콘텐츠 기획·업로드", "소식·이벤트 공지", "고객 소통 관리"]}], "cmp": [["상품부터 권하고 봅니다", "업종과 목표를 듣고 필요한 채널만 제안합니다"], ["노출 수치만 보내 줍니다", "게시 링크와 게재 기간까지 리포트로 드립니다"], ["기자단 건수를 인플루언서 인원처럼 안내합니다", "기자단 건수와 인플루언서 인원을 구분해서 안내합니다"], ["업종별 광고 규정을 모르고 집행합니다", "의료·부동산 등 규제 업종은 표현부터 검토합니다"], ["가짜 후기로 문제를 만듭니다", "가짜 후기는 쓰지 않고, 광고 콘텐츠는 광고임을 표시합니다"], ["상위노출·매출을 장담합니다", "순위·매출은 약속하지 않고, 확인 가능한 결과로 보고합니다"]], "gloss": [["디스플레이 광고", "포털·광고 네트워크에 이미지 배너로 노출되는 광고"], ["리타겟팅", "한 번 방문한 사람에게 광고를 다시 보여 주는 방식"], ["보도자료 송출", "회사 소식을 기사 형식으로 써서 언론사에 보내는 것"], ["바이럴 마케팅", "카페·커뮤니티·블로그에서 입소문이 나도록 하는 마케팅"], ["SNS 기자단", "여러 SNS 계정에 같은 소식을 올리는 상품. 건수 단위로 진행"], ["체험단", "제품·매장을 직접 써 본 사람이 후기를 올리는 방식"], ["랜딩페이지", "광고를 클릭하면 처음 도착하는 한 장짜리 페이지"], ["ROAS", "광고비 대비 매출. 광고비 1원당 매출이 얼마인지 보는 지표"]], "faqx": [["광고 매체비도 견적에 포함되나요?", "매체에 내는 광고비와 대행 비용을 나눠 안내합니다. <span class=\"todo\">매체비 포함 방식 확정</span>"], ["계약 기간은 어떻게 되나요?", "한 번 진행하는 단기 캠페인과 월 단위 운영 중에서 고를 수 있습니다. <span class=\"todo\">최소 계약 기간</span>"]]},
  fieldOrder:['youtube','medical','commerce','webdrama','promo','edu'],
 
  cats:{
@@ -3099,7 +3242,7 @@ const SITE={
  stats:[{n:5200,unit:'건+',label:'누적 프로젝트 <span class="todo">집계 기준</span>'},{n:98,unit:'%',label:'고객 만족도 <span class="todo">조사 기준</span>'},{n:4.9,dec:1,unit:'/ 5.0',label:'프로덕션 평점'}],
  images:{'logo':'cineglow-logo.png','home.cam':'cineglow-cam-v2.jpg','range.hero':8389883,'range.tile1':7634784,'range.tile2':32610376,'casting.hero':3062540,'about.hero':7513459},
  flags:{todo:false,protoBar:false},
- price:{rows:[{"name": "기본 패키지", "price": "590,000원", "desc": "5분 영상 편집 · 4K 카메라 2대 · 촬영감독 1명 · 촬영 90분 · 썸네일 (4K 촬영 후 원하시는 해상도로 전달)", "hot": false}, {"name": "씨네 패키지", "price": "890,000원", "desc": "5분 영상 편집 · 4K 카메라 3대 · 촬영감독 2명 · 약 10% 할인 · 총 촬영 120분", "hot": false}, {"name": "파트너십", "price": "3,300,000원", "desc": "월 5회 기준 · 편당 8분 내외 · 4K 카메라 2대 · 촬영감독 1명 · 편당 쇼츠 2개(총 10개) · 회차 구성 제외 · 약 20% 할인", "hot": true}, {"name": "영상제작 컨설팅", "price": "1,500,000원", "desc": "파트너십 추가 옵션 · 월 5회 기준 · 채널 전략 수립 및 채널 운영(업로드+관리) · 영상 기획 및 대본 작성 <span class=\"todo\">옵션 금액 확인<\/span>", "hot": false, "addon": true}],note:"촬영 후 7일 이내에 첫 편집본을 전달하며, 기본 2회 수정합니다. 카메라는 기본 2대이며 추가는 1대당 15만 원, 촬영 인원 추가는 1명당 25만 원, 영상 길이 추가는 1분당 4만 원, 세로형 숏폼 추가는 1편당 6만 원입니다. 지역 할증은 경기 5만 원, 충북·충남 10만 원, 전북·강원·경북 20만 원, 전남·경남 25만 원이며 제주는 협의 후 확정합니다. 제작비는 전액 선결제입니다."},
+ price:{rows:[{"name": "기본 패키지", "price": "590,000원", "desc": "5분 영상 편집 · 4K 카메라 2대 · 촬영감독 1명 · 촬영 90분 · 썸네일 (4K 촬영 후 원하시는 해상도로 전달)", "hot": false}, {"name": "씨네 패키지", "price": "890,000원", "desc": "5분 영상 편집 · 4K 카메라 3대 · 촬영감독 2명 · 약 10% 할인 · 총 촬영 120분", "hot": false}, {"name": "파트너십", "price": "3,300,000원", "desc": "월 5회 기준 · 편당 8분 내외 · 4K 카메라 2대 · 촬영감독 1명 · 편당 쇼츠 2개(총 10개) · 회차 구성 제외 · 약 20% 할인", "hot": true}, {"name": "영상제작 컨설팅", "price": "1,500,000원", "desc": "파트너십 추가 옵션 · 월 5회 기준 · 채널 전략 수립 및 채널 운영(업로드+관리) · 영상 기획 및 대본 작성 <span class=\"todo\">옵션 금액 확인<\/span>", "hot": false, "addon": true}],cmp:[["제작 단위", "1편", "1편", "월 5편", "월 5회"], ["영상 길이", "5분", "5분", "편당 8분 내외", "—"], ["카메라", "기본 2대", "3대 <b class=\"up\">+1</b>", "2대", "—"], ["촬영감독", "1명", "2명 <b class=\"up\">+1</b>", "1명", "—"], ["촬영 시간", "90분", "90분", "—", "—"], ["숏폼", "—", "—", "<b class=\"up\">편당 2편</b>", "—"], ["썸네일", "포함", "포함", "포함", "—"], ["기획·대본", "—", "—", "회차 구성 제안", "기획·대본 작성"], ["채널 운영", "—", "—", "—", "전략·업로드·관리"]],was:{"1":"990,000원"},note:"촬영 후 7일 이내에 첫 편집본을 전달하며, 기본 2회 수정합니다. 카메라는 기본 2대이며 추가는 1대당 15만 원, 촬영 인원 추가는 1명당 25만 원, 영상 길이 추가는 1분당 4만 원, 세로형 숏폼 추가는 1편당 6만 원입니다. 지역 할증은 경기 5만 원, 충북·충남 10만 원, 전북·강원·경북 20만 원, 전남·경남 25만 원이며 제주는 협의 후 확정합니다."},
  text:{
  "nav.qna": "자주 묻는 질문",
  "drawer.qna": "<span class=\"k\">06<\/span>자주 묻는 질문",
@@ -3121,7 +3264,7 @@ const SITE={
  "contact.mode.2": "상세 견적",
  "contact.pkg.1": "STEP 01 · 패키지",
  "contact.pkg.2": "패키지를 선택해 주세요",
- "contact.pkg.3": "구성별 비용 · 부가세 별도",
+ "contact.pkg.3": "구성별 비용 · 부가세 포함",
  "contact.pkg.4": "아래 정보를 입력하고 ‘상담 요청하기’를 눌러주세요.<br><small>장비와 인원을 직접 선택하려면 ‘상세 견적’을 이용해 주세요.<\/small>",
  "contact.pkg.5": "공통 사항",
  "nav.1": "시네글로우",
@@ -3188,7 +3331,7 @@ const SITE={
  "home.s4.8": "고정 인건비",
  "home.s4.9": "일정·역할 관리",
  "home.s4.10": "시네글로우 정기 제작",
- "home.s4.11": "월 330만 원<small>월 5회 기준 · 부가세 별도<\/small>",
+ "home.s4.11": "월 330만 원<small>월 5회 기준 · 부가세 포함<\/small>",
  "home.s4.12": "필요한 인력·장비 투입",
  "home.s4.13": "전담 PD 배정",
  "home.s4.14": "대화방으로 바로 소통",
@@ -3486,7 +3629,7 @@ const SITE={
  "modal.dt6": "영상 길이",
  "modal.dt7": "공식 채널",
  "modal.sim": "함께 볼 만한 제작 사례",
- "est.lbl": "촬영·편집 예상 비용 · 부가세 별도 · 제작비 전액 선결제",
+ "est.lbl": "촬영·편집 예상 비용 · 부가세 포함",
  "est.note": "선택하신 촬영·편집 조건으로 계산한 예상 금액입니다. 기획·섭외·추가 그래픽 비용은 별도이며, 상담 후 최종 견적을 안내합니다.",
  "prebar.main": "선택하신 <b>{parts}<\/b> 조건을 반영했습니다.",
  "prebar.needType": "<b>STEP 1<\/b>에서 준비하시는 영상을 선택해 주세요.",
@@ -5279,20 +5422,31 @@ let ADDON=false;
 
 const pkWon=v=>parseInt(String(v).replace(/[^0-9]/g,''),10)||0;
 function pkgTotal(){const rows=SITE.price.rows,pk=rows[PKG],ad=rows.find(x=>x.addon);return pkWon(pk.price)+(ADDON&&ad?pkWon(ad.price):0)}
+function cmpTable(){const rows=SITE.price.rows,C=SITE.price.cmp||[];if(!C.length)return'';const ad=rows.find(x=>x.addon);
+ const head=rows.map((r,i)=>{const sel=i===PKG||(r.addon&&ADDON);return `<th class="${r.hot?'hot ':''}${sel?'sel':''}" data-col="${i}"><span class="cn">${r.name}</span>${r.addon?`<span class="cs">${(ad&&ad.desc.split('·')[0].trim())||''}</span>`:''}</th>`}).join('');
+ const body=C.map(c=>`<tr><th scope="row">${c[0]}</th>${c.slice(1).map((v,i)=>{const r=rows[i]||{};const sel=i===PKG||(r.addon&&ADDON);return `<td class="${r.hot?'hot ':''}${sel?'sel':''}${v==='—'?' na':''}">${v}</td>`}).join('')}</tr>`).join('');
+ return `<div class="cmp-h"><span>구성 비교</span><span>부가세 포함</span></div><div class="cmp-scroll"><table class="pkcmp"><thead><tr><th class="k">구성</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`}
 function renderPkgs(){const short=d=>d.replace(/<span class="todo">.*?<\/span>/g,'').replace(/\([^)]*\)/g,'').split(/\s·\s|·/).map(x=>x.trim()).filter(Boolean).slice(0,4);
  const rows=SITE.price.rows;const main=rows.map((r,i)=>[r,i]).filter(([r])=>!r.addon);if(rows[PKG].addon)PKG=main[0][1];
  const r=rows[PKG];const adI=rows.findIndex(x=>x.addon);const ad=adI>=0?rows[adI]:null;const hot=rows.find(x=>x.hot);const hotN=hot?hot.name:'파트너십';const canAdd=!!(r.hot&&ad);if(!canAdd)ADDON=false;
 
  const adTodo=ad?(ad.desc.match(/<span class="todo">.*?<\/span>/)||[''])[0]:'';
- const adCard=ad?`<button type="button" class="pkg add${ADDON?' on':''}${canAdd?'':' off'}" data-addon="${adI}" aria-pressed="${ADDON}"><span class="nm"${E(`price.rows.${adI}.name`)}>${ad.name}</span><span class="pr">+<span${E(`price.rows.${adI}.price`)}>${ad.price}</span></span><span class="sp">${short(ad.desc).filter(x=>!/추가 옵션$/.test(x)).map(x=>`<i>${x}</i>`).join('')}</span><span class="lk">${canAdd?(ADDON?TX('contact.add.on','선택됨 · 다시 누르면 해제'):TX('contact.add.can','{hot}에 추가',{hot:hotN})):TX('contact.add.off','정기 제작 전용 옵션 · 선택하면 {hot} 구성으로 변경됩니다',{hot:hotN})} ${adTodo}</span></button>`:'';
- document.getElementById('pkgs').innerHTML=main.map(([r,i])=>`<button type="button" class="pkg ${r.hot?'hot':''} ${i===PKG?'on':''}" data-pkg="${i}"><span class="nm"${E(`price.rows.${i}.name`)}>${r.name}</span><span class="pr"${E(`price.rows.${i}.price`)}>${r.price}</span><span class="sp">${short(r.desc).map(x=>`<i>${x}</i>`).join('')}</span></button>`).join('')+adCard;
+ const adCard=ad?`<button type="button" class="pkg add${ADDON?' on':''}${canAdd?'':' off'}" data-addon="${adI}" aria-pressed="${ADDON}"><span class="nm"${E(`price.rows.${adI}.name`)}>${ad.name}</span><span class="pr">+<span${E(`price.rows.${adI}.price`)}>${ad.price}</span></span><span class="lk">${canAdd?(ADDON?TX('contact.add.on','선택됨 · 다시 누르면 해제'):TX('contact.add.can','{hot}에 추가',{hot:hotN})):TX('contact.add.off','정기 제작 전용 옵션 · 선택하면 {hot} 구성으로 변경됩니다',{hot:hotN})} ${adTodo}</span></button>`:'';
+ {const C=SITE.price.cmp||[];const was=SITE.price.was||{};
+ const cells=k=>C.map(c=>{const v=c[k+1]==null?'—':c[k+1];return `<span class="cl${v==='—'?' na':''}">${v}</span>`}).join('');
+ const lab=`<div class="pcol lab" aria-hidden="true"><span class="hd"><span class="nm">구성</span></span>${C.map(c=>`<span class="cl">${c[0]}</span>`).join('')}</div>`;
+ const cols=rows.map((x,k)=>{if(x.addon){const on=ADDON;return `<button type="button" class="pkg pcol add${on?' on':''}${canAdd?'':' off'}" data-addon="${k}" aria-pressed="${on}"><span class="hd"><span class="nm"${E(`price.rows.${k}.name`)}>${x.name}</span><span class="pr">+<span${E(`price.rows.${k}.price`)}>${x.price}</span></span><span class="lk">파트너십 추가옵션</span></span>${cells(k)}</button>`}
+  return `<button type="button" class="pkg pcol${x.hot?' hot':''}${k===PKG?' on':''}" data-pkg="${k}"><span class="hd"><span class="nm"${E(`price.rows.${k}.name`)}>${x.name}</span><span class="pr"${E(`price.rows.${k}.price`)}>${x.price}</span>${was[k]?`<s class="was">${was[k]}</s>`:''}</span>${cells(k)}</button>`}).join('');
+ document.getElementById('pkgs').innerHTML=`<div class="pkx-sc"><div class="pkx" style="--n:${C.length}">${lab}${cols}</div></div>`;
+ document.getElementById('pkgCmp').innerHTML=`<div class="cmp-h"><span>스크롤하여 비교 →</span><span>부가세 포함</span></div>`;}
  const common=SITE.price.note.replace(/<span class="todo">.*?<\/span>/g,'').replace(/^공통 사항:\s*/,'').split('.')[0];
  const total=pkgTotal();
- document.getElementById('estPkg').innerHTML=`<div><div class="lbl">${r.name}${ADDON?' + '+ad.name:''} · 부가세 별도 · 제작비 전액 선결제${RATES.confirmed?'':' <span class="todo" style="margin-left:4px">가격 확정</span>'}</div><div class="amt">${total.toLocaleString('ko-KR')}원</div><div class="note">${common}</div>${ADDON?`<div class="pk-sum">${r.name} ${r.price} + ${ad.name} ${ad.price}</div>`:''}</div><div class="pk-go">${T('contact.pkg.4')}</div>`;
+ document.getElementById('estPkg').innerHTML=`<div><div class="lbl">${r.name}${ADDON?' + '+ad.name:''} · 부가세 포함${RATES.confirmed?'':' <span class="todo" style="margin-left:4px">가격 확정</span>'}</div><div class="amt">${total.toLocaleString('ko-KR')}원</div><div class="note">${common}</div>${ADDON?`<div class="pk-sum">${r.name} ${r.price} + ${ad.name} ${ad.price}</div>`:''}</div><div class="pk-go">${T('contact.pkg.4')}</div>`;
  summary()}
 document.getElementById('pkgs').addEventListener('click',e=>{const a=e.target.closest('[data-addon]');
  if(a){const rows=SITE.price.rows;if(rows[PKG].hot){ADDON=!ADDON}else{const h=rows.findIndex(x=>x.hot);if(h<0)return;PKG=h;ADDON=true;toast(`${rows[+a.dataset.addon].name}은 ${rows[h].name}에만 추가할 수 있어 ${rows[h].name} 구성으로 변경했습니다`)}renderPkgs();return}
  const b=e.target.closest('[data-pkg]');if(!b)return;PKG=+b.dataset.pkg;renderPkgs()});
+document.getElementById('pkgCmp').addEventListener('click',e=>{const h=e.target.closest('th[data-col]');if(!h)return;const i=+h.dataset.col,rows=SITE.price.rows;if(rows[i].addon){const b=document.querySelector('#pkgs [data-addon]');if(b)b.click();return}PKG=i;renderPkgs()});
 let MKPKG=Math.max(0,(SITE.mkt.pkg||[]).findIndex(x=>x.hot));
 function qDetLabel(){const t=document.getElementById('qDetT');if(!t)return;const M=QKIND==='mkt',d=QMODE==='detail';
  [['step5','05'],['step6','06']].forEach(([id,n])=>{const sl=document.querySelector('#'+id+'>.slug');if(!sl)return;if(!sl.dataset.orig)sl.dataset.orig=sl.textContent;sl.textContent=d&&!M?'STEP '+n:sl.dataset.orig});
@@ -5300,7 +5454,7 @@ function qDetLabel(){const t=document.getElementById('qDetT');if(!t)return;const
  document.getElementById('qDetS').innerHTML=d?TX('contact.det.sOn','위 패키지를 다시 누르거나 아래 버튼으로 패키지 견적으로 돌아갈 수 있습니다.'):(M?TX('contact.det.sMk','패키지 대신 필요한 마케팅 업무를 하나씩 골라 문의합니다. 비용은 상담 후 안내합니다.'):TX('contact.det.s','패키지 대신 장르·범위·인원·길이를 하나씩 골라 예상 금액을 계산합니다.'));
  document.getElementById('qDetBtn').innerHTML=d?TX('contact.det.bOn','← 패키지로 돌아가기'):TX('contact.det.b','세부 내역 직접 짜기 →');document.getElementById('qDetBtn').classList.toggle('ghost',d)}
 function renderMkPkgs(){const P=SITE.mkt.pkg||[];const h=document.getElementById('mkPkgs');if(!h)return;
- h.innerHTML=P.map((g,i)=>`<button type="button" class="pkg ${g.hot?'hot':''} ${i===MKPKG?'on':''}" data-mkpkg="${i}"><span class="nm">${g.id}</span><span class="pr"${E(`mkt.pkg.${i}.name`)}>${g.name}</span><span class="sp">${(g.items||[]).slice(0,4).map((x,j)=>`<i${E(`mkt.pkg.${i}.items.${j}`)}>${x}</i>`).join('')}</span><span class="lk">${TX('contact.mkPrice','금액 상담 후 안내')}</span></button>`).join('');summary()}
+ h.innerHTML=`<div class="mkx-h">${TX('contact.mkNote','수량·금액은 업종·지역·기간에 따라 상담 후 안내')}</div><div class="mkx">`+P.map((g,i)=>`<button type="button" class="pkg mkc${g.hot?' hot':''}${i===MKPKG?' on':''}" data-mkpkg="${i}"><span class="id">${g.id}</span><span class="tn"${E(`mkt.pkg.${i}.name`)}>${g.name}</span><span class="sb"${E(`mkt.pkg.${i}.sub`)}>${g.sub||''}</span><span class="li">${(g.card||g.items||[]).slice(0,3).map((x,j)=>`<i${E(`mkt.pkg.${i}.card.${j}`)}>${x}</i>`).join('')}</span><span class="pp${g.unit?'':' tx'}"><b${E(`mkt.pkg.${i}.price`)}>${g.price||TX('contact.mkPrice','금액 상담 후 안내')}</b>${g.unit?`<small${E(`mkt.pkg.${i}.unit`)}>${g.unit}</small>`:''}</span></button>`).join('')+'</div>';summary()}
 function setMode(m){QMODE=m=m==='detail'?'detail':'simple'; {const pc=document.getElementById('page-contact');if(pc)pc.classList.toggle('q-detail',m==='detail')}qDetLabel();form.classList.toggle('simple',m==='simple');document.querySelectorAll('#qmode button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));if(m==='simple')renderPkgs();else renderEst()}
 document.getElementById('qmode').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(b)setMode(b.dataset.mode)});
 form.addEventListener('submit',e=>{e.preventDefault();
@@ -5310,11 +5464,11 @@ form.addEventListener('submit',e=>{e.preventDefault();
  const t=document.querySelector('input[name="type"]:checked'),r=document.querySelector('input[name="range"]:checked');const cs=[...document.querySelectorAll('input[name="cast"]:checked')].map(c=>c.parentElement.textContent.trim());const {lines,total}=estimate();
  const type=t?FIELDS[t.value].name:'-',range=r?(r.value==='unknown'?'상담 후 결정':RANGE[+r.value-1]):'-';
  const pk=SITE.price.rows[PKG];const adn=SITE.price.rows.find(x=>x.addon);const mk=[...document.querySelectorAll('input[name="mkt"]:checked')].map(c=>c.value);const mkp=(SITE.mkt.pkg||[])[MKPKG]||{name:'-',items:[]};const mkDet=QMODE==='detail';const mkWhat=mkDet?(mk.join('·')||'업무 미정'):'패키지 · '+mkp.name;const tag=QKIND==='mkt'?'[마케팅 견적]':QKIND==='both'?'[영상+마케팅 견적]':'[영상 견적]';const subject=QKIND==='mkt'?`${tag} ${mkWhat} · ${name}`:QMODE==='simple'?`${tag} 패키지 · ${pk.name}${ADDON&&adn?' + '+adn.name:''} · ${name}`:`${tag} ${type} · ${range} · ${name}`;
- const bodyV=QMODE==='simple'?[`■ 견적 방식: 패키지`,`■ 선택 구성: ${pk.name} — ${pk.price} (부가세 별도)`,...(ADDON&&adn?[`■ 추가 옵션: ${adn.name} — ${adn.price}`]:[]),`  - ${pk.desc.replace(/<[^>]+>/g,'')}`,'',]:[`■ 영상 장르: ${type}`,`■ 제작 범위: ${range}`,`■ 섭외 옵션: ${cs.join(', ')||'-'}`,'',`■ 예상 금액(상담 후 확정): ${won(total)} (부가세 별도)`,...lines.map(l=>`  - ${l[0]}: ${l[1]===null?'협의':won(l[1])}`),`  - 세부 조건: 카메라 ${CALC.cams}대 · 촬영 인원 ${CALC.dirs}명 · 영상 길이 ${CALC.min}분 · 지역 ${RATES.regionName[CALC.region]} · 숏폼 ${CALC.shorts}편`,'',`■ 결제 조건: 선결제 100%`,`■ 희망 촬영 시기: ${document.getElementById('f-when').value||'-'}`,`■ 가용 예산: ${document.getElementById('f-budget').value}`,`■ 레퍼런스: ${document.getElementById('f-ref').value||'-'}`,`■ 상세 내용:`,document.getElementById('f-msg').value||'-','',`■ 성함·기업명: ${name}`,`■ 연락처: ${phone}`,`■ 이메일: ${document.getElementById('f-email').value||'-'}`,'',`— 시네글로우 홈페이지 견적 시스템에서 발송됨`].join('\n');
+ const bodyV=QMODE==='simple'?[`■ 견적 방식: 패키지`,`■ 선택 구성: ${pk.name} — ${pk.price} (부가세 포함)`,...(ADDON&&adn?[`■ 추가 옵션: ${adn.name} — ${adn.price}`]:[]),`  - ${pk.desc.replace(/<[^>]+>/g,'')}`,'',]:[`■ 영상 장르: ${type}`,`■ 제작 범위: ${range}`,`■ 섭외 옵션: ${cs.join(', ')||'-'}`,'',`■ 예상 금액(상담 후 확정): ${won(total)} (부가세 포함)`,...lines.map(l=>`  - ${l[0]}: ${l[1]===null?'협의':won(l[1])}`),`  - 세부 조건: 카메라 ${CALC.cams}대 · 촬영 인원 ${CALC.dirs}명 · 영상 길이 ${CALC.min}분 · 지역 ${RATES.regionName[CALC.region]} · 숏폼 ${CALC.shorts}편`,'',`■ 희망 촬영 시기: ${document.getElementById('f-when').value||'-'}`,`■ 가용 예산: ${document.getElementById('f-budget').value}`,`■ 레퍼런스: ${document.getElementById('f-ref').value||'-'}`,`■ 상세 내용:`,document.getElementById('f-msg').value||'-','',`■ 성함·기업명: ${name}`,`■ 연락처: ${phone}`,`■ 이메일: ${document.getElementById('f-email').value||'-'}`,'',`— 시네글로우 홈페이지 견적 시스템에서 발송됨`].join('\n');
  const mkOpt=mk.join(', ')||'-';const tail=[`■ 희망 시기: ${document.getElementById('f-when').value||'-'}`,`■ 가용 예산: ${document.getElementById('f-budget').value}`,`■ 레퍼런스: ${document.getElementById('f-ref').value||'-'}`,`■ 상세 내용:`,document.getElementById('f-msg').value||'-','',`■ 성함·기업명: ${name}`,`■ 연락처: ${phone}`,`■ 이메일: ${document.getElementById('f-email').value||'-'}`,'',`— 시네글로우 홈페이지 견적 시스템에서 발송됨`];
- const bodyM=[`■ 견적 방식: 마케팅 · ${mkDet?'업무 직접 선택':'패키지'}`,...(mkDet?[`■ 마케팅 업무: ${mkOpt} (단가는 상담 후 확정)`]:[`■ 선택 패키지: ${mkp.name} — 금액 상담 후 안내`,`  - ${(mkp.items||[]).join(' · ')}`]),`■ 결제 조건: 선결제 100%`,'',...tail].join('\n');
+ const bodyM=[`■ 견적 방식: 마케팅 · ${mkDet?'업무 직접 선택':'패키지'}`,...(mkDet?[`■ 마케팅 업무: ${mkOpt} (단가는 상담 후 확정)`]:[`■ 선택 패키지: ${mkp.name} — 금액 상담 후 안내`,`  - ${(mkp.items||[]).join(' · ')}`]),'',...tail].join('\n');
  let body=QKIND==='mkt'?bodyM:QKIND==='both'?[`■ 견적 방식: 영상 + 마케팅`,`■ 마케팅 옵션: ${mkOpt} (단가는 상담 후 확정 — 아래 영상 견적에 합산)`,''].join('\n')+'\n'+bodyV:bodyV;
- let subj=subject;if(CONSULT){subj=`[상담 요청] 상담 후 결정 · ${name}`;body=[`■ 견적 방식: 상담으로 정하기`,`■ 영상 장르: 상담 후 결정`,`■ 제작 범위: 상담 후 결정`,`■ 예상 금액: 상담 후 결정`,`■ 결제 조건: 선결제 100%`,'',`■ 성함·기업명: ${name}`,`■ 연락처: ${phone}`,`■ 이메일: ${document.getElementById('f-email').value||'-'}`,'',`— 시네글로우 홈페이지 견적 시스템에서 발송됨`].join('\n')}
+ let subj=subject;if(CONSULT){subj=`[상담 요청] 상담 후 결정 · ${name}`;body=[`■ 견적 방식: 상담으로 정하기`,`■ 영상 장르: 상담 후 결정`,`■ 제작 범위: 상담 후 결정`,`■ 예상 금액: 상담 후 결정`,'',`■ 성함·기업명: ${name}`,`■ 연락처: ${phone}`,`■ 이메일: ${document.getElementById('f-email').value||'-'}`,'',`— 시네글로우 홈페이지 견적 시스템에서 발송됨`].join('\n')}
  const sendMail=()=>{location.href=`mailto:${QUOTE_MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;toast('메일 앱이 열립니다. 내용을 확인한 뒤 ‘보내기’를 눌러주세요.',5000)};
  if(!CONTACT.sheetUrl){sendMail();return}
 
@@ -5334,12 +5488,12 @@ document.getElementById('optCast').addEventListener('change',e=>{const cs=[...do
 form.addEventListener('change',summary);form.addEventListener('input',summary);
 function summary(){const t=document.querySelector('input[name="type"]:checked'),r=document.querySelector('input[name="range"]:checked');const cs=[...document.querySelectorAll('input[name="cast"]:checked')].map(c=>c.parentElement.textContent.trim());const {total}=estimate();
  const kind=typeof QKIND==='undefined'?'video':QKIND;const mk=[...document.querySelectorAll('input[name="mkt"]:checked')].map(c=>c.value);
- const mkRow=kind==='video'?'':`<dt class="ko">마케팅</dt><dd>${mk.join(', ')||'옵션 미선택'} <small style="color:var(--mute)">상담 후 안내</small></dd>`;const payRow=`<dt class="ko">결제</dt><dd>제작비 전액 선결제</dd>`;
+ const mkRow=kind==='video'?'':`<dt class="ko">마케팅</dt><dd>${mk.join(', ')||'옵션 미선택'} <small style="color:var(--mute)">상담 후 안내</small></dd>`;const payRow='';
  const sum=document.getElementById('sum');
  if(typeof CONSULT!=='undefined'&&CONSULT){sum.innerHTML=`<dt class="ko">방식</dt><dd>상담 요청</dd><dt class="ko">장르</dt><dd>상담 후 결정</dd><dt class="ko">범위</dt><dd>상담 후 결정</dd><dt class="ko">금액</dt><dd>상담 후 결정</dd>${payRow}`;return}
  if(kind==='mkt'){const mp=(SITE.mkt.pkg||[])[typeof MKPKG==='undefined'?0:MKPKG];const det=QMODE==='detail';sum.innerHTML=`<dt class="ko">방식</dt><dd>마케팅 · ${det?'업무 직접 선택':'패키지'}</dd>${det?mkRow:`<dt class="ko">패키지</dt><dd>${mp?mp.name:'—'}</dd>`}<dt class="ko">금액</dt><dd>상담 후 안내</dd>${payRow}`;return}
  const way=kind==='both'?'영상 제작 + 마케팅':'영상 제작';
- if(typeof QMODE!=='undefined'&&QMODE==='simple'){const pk=SITE.price.rows[PKG],ad=SITE.price.rows.find(x=>x.addon);sum.innerHTML=`<dt class="ko">방식</dt><dd>${way} · 패키지</dd><dt class="ko">패키지</dt><dd>${pk.name} <small style="color:var(--mute)">${pk.price}</small></dd>${ADDON&&ad?`<dt class="ko">옵션</dt><dd>${ad.name} <small style="color:var(--mute)">+${ad.price}</small></dd>`:''}${mkRow}<dt class="ko">금액</dt><dd>${pkgTotal().toLocaleString('ko-KR')}원 <small style="color:var(--mute)">부가세 별도${kind==='both'?' · 마케팅 별도':''}</small></dd>${payRow}`;return}
+ if(typeof QMODE!=='undefined'&&QMODE==='simple'){const pk=SITE.price.rows[PKG],ad=SITE.price.rows.find(x=>x.addon);sum.innerHTML=`<dt class="ko">방식</dt><dd>${way} · 패키지</dd><dt class="ko">패키지</dt><dd>${pk.name} <small style="color:var(--mute)">${pk.price}</small></dd>${ADDON&&ad?`<dt class="ko">옵션</dt><dd>${ad.name} <small style="color:var(--mute)">+${ad.price}</small></dd>`:''}${mkRow}<dt class="ko">금액</dt><dd>${pkgTotal().toLocaleString('ko-KR')}원 <small style="color:var(--mute)">부가세 포함${kind==='both'?' · 마케팅 별도':''}</small></dd>${payRow}`;return}
  sum.innerHTML=`<dt class="ko">방식</dt><dd>${way} · 상세 견적</dd><dt class="ko">장르</dt><dd>${t?FIELDS[t.value].name:'—'}</dd><dt class="ko">범위</dt><dd>${r?(r.value==='unknown'?'상담 후 결정':RANGE[+r.value-1]):'—'}</dd><dt class="ko">섭외</dt><dd>${cs.join(', ')||'—'}</dd><dt class="ko">규모</dt><dd>캠 ${CALC.cams} · 감독 ${CALC.dirs} · ${CALC.min}분 · ${RATES.regionName[CALC.region]}${CALC.shorts?` · 쇼츠 ${CALC.shorts}`:''}</dd>${mkRow}<dt class="ko">예상액</dt><dd>${won(total)} <span style="color:var(--mute);font-weight:400">상담 후 확정${kind==='both'?' · 마케팅 별도':''}</span></dd>${payRow}<dt class="ko">예산</dt><dd>${document.getElementById('f-budget').value}</dd><dt>참고</dt><dd>${document.getElementById('f-ref').value||'—'}</dd>`}
 let pending=null;
 function prefill(o){if(o.type){const r=document.querySelector(`input[name="type"][value="${o.type}"]`);if(r)r.checked=true}
@@ -5586,8 +5740,8 @@ document.getElementById('rangeBarMain').innerHTML=RANGE.map((r,i)=>`<div class="
  const go=document.createElement('div');go.className='qgo';go.innerHTML=`<button type="button" class="pill ghost" id="qConsult">${TX('contact.more','자세히 보기 ↓')}</button>`;
  document.querySelector('#qkind [data-kind="video"]').innerHTML=TX('contact.kind.video','영상 제작');document.querySelector('#qkind [data-kind="mkt"]').innerHTML=TX('contact.kind.mkt','마케팅');top.appendChild(go);
  window.qOpen=function(scroll){pc.classList.add('q-open');if(scroll!==false){const t=wrapF;requestAnimationFrame(()=>{const y=t.getBoundingClientRect().top+scrollY-((window.Z||1)*80);window.scrollTo({top:y,behavior:'smooth'})})}};
- document.getElementById('pkgs').addEventListener('click',e=>{if(e.target.closest('[data-pkg],[data-addon]')){if(QMODE==='detail')setMode('simple');setTimeout(()=>qOpen(),60)}});
- document.getElementById('mkPkgs').addEventListener('click',e=>{const b=e.target.closest('[data-mkpkg]');if(!b)return;MKPKG=+b.dataset.mkpkg;if(QMODE==='detail')setMode('simple');renderMkPkgs();setTimeout(()=>qOpen(),60)});
+ document.getElementById('pkgs').addEventListener('click',e=>{if(e.target.closest('[data-pkg],[data-addon]')){if(QMODE==='detail')setMode('simple');qOpen(false)}});
+ document.getElementById('mkPkgs').addEventListener('click',e=>{const b=e.target.closest('[data-mkpkg]');if(!b)return;MKPKG=+b.dataset.mkpkg;if(QMODE==='detail')setMode('simple');renderMkPkgs();qOpen(false)});
  document.getElementById('qDetBtn').addEventListener('click',()=>{const d=QMODE!=='detail';setMode(d?'detail':'simple');if(d){const t=document.getElementById(QKIND==='mkt'?'stepMkt':'step1');requestAnimationFrame(()=>{const y=t.getBoundingClientRect().top+scrollY-((window.Z||1)*90);window.scrollTo({top:y,behavior:'smooth'})})}});
  renderMkPkgs();
  document.getElementById('qConsult').addEventListener('click',()=>qOpen());
