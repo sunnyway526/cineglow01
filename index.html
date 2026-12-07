@@ -385,6 +385,7 @@ body.drawer-open{overflow:hidden}
 @keyframes crt{0%{transform:translateY(-50%) scaleX(0);opacity:1}45%{transform:translateY(-50%) scaleX(1);opacity:1}100%{transform:translateY(-50%) scaleX(1) scaleY(60);opacity:0}}
 .lcd-media{position:absolute;inset:0;opacity:0;transition:opacity 1s var(--ease)}
 .lcd-media img,.lcd-media iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.lcd-media{background:#000}
 .lcd-media iframe{left:0;width:100%;height:114.3%;top:-7.15%;pointer-events:none} 
 .lcd.sound .lcd-media iframe{pointer-events:auto}
 .lcd.big .lcd-media iframe{height:114.3%;top:-7.15%} 
@@ -2609,8 +2610,8 @@ form.kind-consult .qdet{display:none}
 #pkgs .pcol.lab .nm{font-family:var(--font);letter-spacing:0}
 
 /* 영상 좌우 가장자리 붉은 줄 가림 */
-.lcd-media iframe,.lcd.big .lcd-media iframe,.lcd.big.sound .lcd-media iframe{left:-1%;width:102%}
-.lcd-media::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 3px 0 0 #050506,inset -3px 0 0 #050506;z-index:2}
+.lcd-media iframe,.lcd.big .lcd-media iframe,.lcd.big.sound .lcd-media iframe{left:-2%;width:104%}
+
 </style>
 <style>.todo{display:none!important}</style>
 </head>
