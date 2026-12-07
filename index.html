@@ -5213,9 +5213,9 @@ document.addEventListener('click',e=>{const r=e.target.closest('.rangebar .r[dat
 
 const epList=VIDEOS.filter(v=>v.kind==='ep');
 
-function homePlayerIdle(){const src=HOME_VIDEOS.length?HOME_VIDEOS:VIDEOS;const v=src.filter(v=>v.kind==='ep')[0]||src[0];if(!v)return '';return `<div class="rp-bar"><span class="rp-now">SELECTED</span><b>${v.title}</b><a href="${ytWatch(v.id)}" target="_blank" rel="noopener">유튜브 ↗</a></div><div class="rp-in v16 lb rp-idle" data-host="${v.id}">${ytImg(v,true)}<div class="play"><span>▶</span></div></div>`}
-(function(){const host=document.getElementById('homeReels');if(!host)return;const src=HOME_VIDEOS.length?HOME_VIDEOS:VIDEOS;const list=src.filter(v=>v.kind==='ep').concat(src.filter(v=>v.kind!=='ep')).slice(0,24);
- const eps=list.filter(v=>v.kind==='ep');host.innerHTML=`<div class="rplayer open rp-home" id="homePlayer">${homePlayerIdle()}</div>`+reelStripHTML(eps.length?eps:list,'home',{spd:68})})();
+function homePlayerIdle(){const src=VIDEOS;const v=VIDEOS_ALL.find(x=>x.id==='nVkudW_IFOg')||src[0];if(!v)return '';return `<div class="rp-bar"><span class="rp-now">SELECTED</span><b>${v.title}</b><a href="${ytWatch(v.id)}" target="_blank" rel="noopener">유튜브 ↗</a></div><div class="rp-in v16 lb rp-idle" data-host="${v.id}">${ytImg(v,true)}<div class="play"><span>▶</span></div></div>`}
+setTimeout(function(){const host=document.getElementById('homeReels');if(!host)return;const HOME_REEL_IDS=['kmHU16dO-j4','C7fPCDElzsY','lIOflf4vU0k','h9nvGfXw8HY','nVkudW_IFOg','xv3dYFqwtRo','KLPzN41yk3k','rHjmfmHajcM','s7drpv0iG7Y','qmMStHWMUdg'];const list=HOME_REEL_IDS.map(id=>VIDEOS_ALL.find(v=>v.id===id)).filter(Boolean);
+ const eps=list;host.innerHTML=`<div class="rplayer open rp-home" id="homePlayer">${homePlayerIdle()}</div>`+reelStripHTML(eps.length?eps:list,'home',{spd:68})},0);
 
 window.__lazy=window.__lazy||{};window.__lazy.casting=()=>{document.getElementById('castCases').innerHTML=
  reelSectionHTML('배우 캐스팅 · 로케이션 결합 필름','ORIGINAL WEB DRAMA · 35MM REEL',epList,'cast-ep',{spd:65});};
