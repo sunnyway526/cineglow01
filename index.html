@@ -38,7 +38,7 @@
   --bg:#0A090B; --bg2:#141316; --bg3:#1C1A1F; --fg:#F5F2EC; --mute:#9A948B; --line:rgba(245,242,236,.1);
   --accent:#E9A23B; --glow:#F6C35A; --todo:#FFD54A; --todo-fg:#2A2000;
   --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --mono:"IBM Plex Mono","Pretendard Variable",Pretendard,ui-monospace,"SF Mono",Menlo,monospace;
   --w:1200px; --wt:820px; --r:28px; --r-card:24px; --r-md:16px; --r-sm:8px; --lb:2.39/1; color-scheme:dark;
   --ease:var(--push);
   --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
@@ -2605,6 +2605,8 @@ form.kind-consult .qdet{display:none}
  #pkgs .pcol .cl,#pkgs .pcol:not(.lab) .cl{padding-top:0;padding-bottom:0}
 }
 @media (max-width:640px){#pkgs .pcol{font-size:16px}#pkgs .pcol .cl,#pkgs .pcol:not(.lab) .cl{padding:12px 20px}}
+
+#pkgs .pcol.lab .nm{font-family:var(--font);letter-spacing:0}
 </style>
 <style>.todo{display:none!important}</style>
 </head>
