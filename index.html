@@ -2607,6 +2607,10 @@ form.kind-consult .qdet{display:none}
 @media (max-width:640px){#pkgs .pcol{font-size:16px}#pkgs .pcol .cl,#pkgs .pcol:not(.lab) .cl{padding:12px 20px}}
 
 #pkgs .pcol.lab .nm{font-family:var(--font);letter-spacing:0}
+
+/* 영상 좌우 가장자리 붉은 줄 가림 */
+.lcd-media iframe,.lcd.big .lcd-media iframe,.lcd.big.sound .lcd-media iframe{left:-1%;width:102%}
+.lcd-media::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 3px 0 0 #050506,inset -3px 0 0 #050506;z-index:2}
 </style>
 <style>.todo{display:none!important}</style>
 </head>
