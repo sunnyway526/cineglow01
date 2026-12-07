@@ -404,6 +404,10 @@ body.drawer-open{overflow:hidden}
 .lcd.big{border-radius:0}
 .lcd-bar .rp-now,.lcd-bar #lcdTitle{display:none!important}
 .lcd-bar{justify-content:flex-end}
+.lcd{overflow:visible}
+.lcd-media,.lcd-off,.lcd-scan{overflow:hidden}
+.lcd.big .lcd-bar{top:-20.5%;bottom:auto;height:9.5%;padding:0;background:none;gap:1.2cqw}
+.lcd.big .lcd-bar a,.lcd.big .lcd-bar button{padding:.6cqw 1.4cqw}
 
 .cam-stage.zoomed .cam-art{transform-origin:var(--zox,50%) var(--zoy,50%);transform:translate(var(--zdx,0),var(--zdy,0)) scale(var(--zk,4));transition:transform 1.15s var(--push)}
 .cam-stage.unzoom .cam-art{transition:transform 1.1s var(--push)}
